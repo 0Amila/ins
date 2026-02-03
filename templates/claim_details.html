@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Claim Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-floral {
+            background: #e75480;
+            color: white;
+            border-radius: 30px;
+        }
+
+        .btn-floral:hover {
+            background: #d43f6e;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #8b2f5b;
+        }
+
+        .navbar {
+            background: #e75480;
+        }
+
+        .navbar a {
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <div class="card p-4">
+            <h3>Claim Details</h3>
+            <p>Status: {{ claim[6] }}</p>
+            <a href="/upload_documents/{{ claim[0] }}" class="btn btn-floral">Upload Documents</a>
+
+        </div>
+    </div>
+</body>
+
+</html>

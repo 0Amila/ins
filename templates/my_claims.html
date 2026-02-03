@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Claims</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.88),
+                    rgba(255, 255, 255, 0.88)),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .claim-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #8b2f5b;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-SUBMITTED {
+            background: #ffe0b2;
+            color: #8a5a00;
+        }
+
+        .status-APPROVED {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-REJECTED {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn-floral {
+            background: #e75480;
+            color: white;
+            border-radius: 30px;
+            padding: 8px 16px;
+        }
+
+        .btn-floral:hover {
+            background: #d43f6e;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">My Claims</h2>
+
+            <a href="{{ url_for('userdashboard') }}" class="btn btn-floral shadow-sm">
+                ← Dashboard
+            </a>
+        </div>
+
+
+        {% if claims %}
+        {% for c in claims %}
+        <div class="claim-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="mb-1"><strong>Claim ID:</strong> {{ c[0] }}</p>
+                    <span class="status-badge status-{{ c[6] }}">
+                        {{ c[6] }}
+                    </span>
+                </div>
+
+                <a href="{{ url_for('claim_details', cid=c[0]) }}" class="btn btn-floral">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="alert alert-info">
+            No claims filed yet.
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

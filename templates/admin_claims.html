@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>All Claims</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-floral {
+            background: #e75480;
+            color: white;
+            border-radius: 30px;
+        }
+
+        .btn-floral:hover {
+            background: #d43f6e;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #8b2f5b;
+        }
+
+        .navbar {
+            background: #e75480;
+        }
+
+        .navbar a {
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0" style="color:#8b2f5b;">All Claims</h2>
+
+            <a href="{{ url_for('adminpanel') }}" class="btn btn-outline-secondary rounded-pill px-4">
+                ← Admin Panel
+            </a>
+        </div>
+
+        <table class="table table-bordered">
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for c in claims %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[6] }}</td>
+                <td>
+                    <a href="{{ url_for('verify_claim', cid=c[0]) }}" class="btn btn-warning btn-sm">
+                        Verify
+                    </a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+</body>
+
+</html>
